@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+.ap-page {
+  --accent: #6FA8AE;
+  --accent-soft: rgba(111, 168, 174, 0.15);
+
+  min-height: 100vh;
+  background: #14231C;
+  background-image:
+    radial-gradient(circle at 85% 0%, rgba(111,168,174,0.07), transparent 45%),
+    radial-gradient(circle at 10% 100%, rgba(224,150,74,0.04), transparent 45%);
+  color: #F1EDE3;
+  font-family: 'Inter', sans-serif;
+  padding: 48px 24px 80px;
+}
+
+.ap-container { max-width: 920px; margin: 0 auto; }
+.ap-container-narrow { max-width: 560px; margin: 0 auto; }
+
+.ap-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+
+.ap-title {
+  font-family: 'Newsreader', serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 8px;
+}
+.ap-title em { color: var(--accent); font-style: italic; }
+
+.ap-subtitle {
+  color: #9FB39B;
+  font-size: 14.5px;
+  margin: 0 0 32px;
+  max-width: 56ch;
+}
+
+/* ---------- Buttons ---------- */
+.ap-btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  border-radius: 7px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.ap-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.ap-btn-primary { background: var(--accent); color: #0F1E17; }
+.ap-btn-primary:hover { transform: translateY(-1px); }
+
+.ap-btn-ghost {
+  background: transparent;
+  border-color: rgba(241,237,227,0.14);
+  color: #F1EDE3;
+}
+.ap-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.ap-btn-danger {
+  background: transparent;
+  border-color: rgba(201,122,100,0.4);
+  color: #C97A64;
+}
+.ap-btn-danger:hover { background: rgba(201,122,100,0.12); }
+
+/* ---------- Dashboard waypoints (reused pattern, sky accent) ---------- */
+.ap-waypoints {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 720px) { .ap-waypoints { grid-template-columns: 1fr; } }
+
+.ap-waypoint {
+  background: #1C2E24;
+  border: 1px solid rgba(241,237,227,0.12);
+  border-radius: 14px;
+  padding: 26px 22px;
+  color: #F1EDE3;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.ap-waypoint:hover {
+  border-color: var(--accent);
+  background: #24392C;
+  transform: translateY(-2px);
+}
+.ap-waypoint-icon {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+}
+.ap-waypoint h3 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 19px; margin: 0; }
+.ap-waypoint p { font-size: 13.5px; color: #9FB39B; margin: 0; line-height: 1.5; }
+
+/* ---------- Job rows (admin list) ---------- */
+.ap-job-list { display: flex; flex-direction: column; gap: 12px; }
+
+.ap-job-row {
+  background: #1C2E24;
+  border: 1px solid rgba(241,237,227,0.12);
+  border-radius: 12px;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ap-job-row h3 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; margin: 0 0 4px; }
+.ap-job-row-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #9FB39B;
+  display: flex;
+  gap: 12px;
+}
+.ap-job-row-actions { display: flex; gap: 8px; }
+
+.ap-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: #9FB39B;
+  border: 1px dashed rgba(241,237,227,0.14);
+  border-radius: 12px;
+}
+
+/* ---------- Forms ---------- */
+.ap-form {
+  background: #1C2E24;
+  border: 1px solid rgba(241,237,227,0.12);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ap-field { display: flex; flex-direction: column; gap: 6px; }
+.ap-field label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9FB39B;
+}
+.ap-field input,
+.ap-field textarea {
+  background: #14231C;
+  border: 1px solid rgba(241,237,227,0.14);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #F1EDE3;
+  font-family: 'Inter', sans-serif;
+  font-size: 14.5px;
+}
+.ap-field input:focus-visible,
+.ap-field textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+.ap-field textarea { min-height: 140px; resize: vertical; }
+.ap-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .ap-form-row { grid-template-columns: 1fr; } }
+
+/* ---------- Applications table ---------- */
+.ap-table-wrap {
+  background: #1C2E24;
+  border: 1px solid rgba(241,237,227,0.12);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ap-table { width: 100%; border-collapse: collapse; }
+.ap-table th {
+  text-align: left;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9FB39B;
+  padding: 14px 20px;
+  background: #24392C;
+  border-bottom: 1px solid rgba(241,237,227,0.12);
+}
+.ap-table td {
+  padding: 14px 20px;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(241,237,227,0.08);
+}
+.ap-table tr:last-child td { border-bottom: none; }
+.ap-table tr:hover td { background: rgba(111,168,174,0.05); }
+
+.ap-status-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 100px;
+  display: inline-block;
+}
+.ap-status-badge.status-pending { background: rgba(217,192,139,0.15); color: #D9C08B; }
+.ap-status-badge.status-shortlisted { background: rgba(111,168,174,0.15); color: #6FA8AE; }
+.ap-status-badge.status-selected { background: rgba(127,160,94,0.15); color: #7FA05E; }
+.ap-status-badge.status-rejected { background: rgba(201,122,100,0.15); color: #C97A64; }
+
+@media (max-width: 640px) {
+  .ap-table-wrap { overflow-x: auto; }
+  .ap-table { min-width: 480px; }
+}
